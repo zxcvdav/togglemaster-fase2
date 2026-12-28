@@ -1,0 +1,24 @@
+name: evaluation-service CI
+
+on:
+  pull_request:
+    paths:
+      - "evaluation-service/**"
+      - ".github/workflows/evaluation-service.yml"
+      - ".github/workflows/_ci-go.yml"
+  push:
+    branches: [main]
+    paths:
+      - "evaluation-service/**"
+      - ".github/workflows/evaluation-service.yml"
+      - ".github/workflows/_ci-go.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/_ci-go.yml
+    with:
+      service: evaluation-service
+    secrets: inherit

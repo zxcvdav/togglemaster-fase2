@@ -1,0 +1,24 @@
+name: flag-service CI
+
+on:
+  pull_request:
+    paths:
+      - "flag-service/**"
+      - ".github/workflows/flag-service.yml"
+      - ".github/workflows/_ci-python.yml"
+  push:
+    branches: [main]
+    paths:
+      - "flag-service/**"
+      - ".github/workflows/flag-service.yml"
+      - ".github/workflows/_ci-python.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/_ci-python.yml
+    with:
+      service: flag-service
+    secrets: inherit

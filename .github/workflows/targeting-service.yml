@@ -1,0 +1,24 @@
+name: targeting-service CI
+
+on:
+  pull_request:
+    paths:
+      - "targeting-service/**"
+      - ".github/workflows/targeting-service.yml"
+      - ".github/workflows/_ci-python.yml"
+  push:
+    branches: [main]
+    paths:
+      - "targeting-service/**"
+      - ".github/workflows/targeting-service.yml"
+      - ".github/workflows/_ci-python.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/_ci-python.yml
+    with:
+      service: targeting-service
+    secrets: inherit

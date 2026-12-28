@@ -1,0 +1,24 @@
+name: auth-service CI
+
+on:
+  pull_request:
+    paths:
+      - "auth-service/**"
+      - ".github/workflows/auth-service.yml"
+      - ".github/workflows/_ci-go.yml"
+  push:
+    branches: [main]
+    paths:
+      - "auth-service/**"
+      - ".github/workflows/auth-service.yml"
+      - ".github/workflows/_ci-go.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/_ci-go.yml
+    with:
+      service: auth-service
+    secrets: inherit
