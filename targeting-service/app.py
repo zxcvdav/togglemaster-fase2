@@ -59,11 +59,13 @@ def require_auth(f):
         except requests.exceptions.Timeout:
             log.error("Timeout ao conectar com o auth-service")
             # Gateway Timeout
-            return jsonify({"error": "Serviço de autenticação indisponível (timeout)"}), 504
+            return jsonify(
+                {"error": "Serviço de autenticação indisponível (timeout)"}), 504
         except requests.exceptions.RequestException as e:
             log.error(f"Erro ao conectar com o auth-service: {e}")
             # Service Unavailable
-            return jsonify({"error": "Serviço de autenticação indisponível"}), 503
+            return jsonify(
+                {"error": "Serviço de autenticação indisponível"}), 503
 
         return f(*args, **kwargs)
     return decorated
@@ -82,7 +84,8 @@ def create_rule():
     """ Cria uma nova regra de segmentação para uma flag """
     data = request.get_json()
     if not data or 'flag_name' not in data or 'rules' not in data:
-        return jsonify({"error": "'flag_name' e 'rules' (JSON) são obrigatórios"}), 400
+        return jsonify(
+            {"error": "'flag_name' e 'rules' (JSON) são obrigatórios"}), 400
 
     flag_name = data['flag_name']
     rules_obj = data['rules']  # O objeto JSON
@@ -107,12 +110,14 @@ def create_rule():
         if conn:
             conn.rollback()
         log.warning(f"Tentativa de criar regra duplicada: '{flag_name}'")
-        return jsonify({"error": f"Regra para a flag '{flag_name}' já existe"}), 409
+        return jsonify(
+            {"error": f"Regra para a flag '{flag_name}' já existe"}), 409
     except Exception as e:
         if conn:
             conn.rollback()
         log.error(f"Erro ao criar regra: {e}")
-        return jsonify({"error": "Erro interno do servidor", "details": str(e)}), 500
+        return jsonify(
+            {"error": "Erro interno do servidor", "details": str(e)}), 500
     finally:
         if cur:
             cur.close()
@@ -137,7 +142,8 @@ def get_rule(flag_name):
         return jsonify(rule)
     except Exception as e:
         log.error(f"Erro ao buscar regra '{flag_name}': {e}")
-        return jsonify({"error": "Erro interno do servidor", "details": str(e)}), 500
+        return jsonify(
+            {"error": "Erro interno do servidor", "details": str(e)}), 500
     finally:
         if cur:
             cur.close()
@@ -164,11 +170,13 @@ def update_rule(flag_name):
         values.append(data['is_enabled'])
 
     if not fields:
-        return jsonify({"error": "Pelo menos um campo ('rules', 'is_enabled') é obrigatório"}), 400
+        return jsonify(
+            {"error": "Pelo menos um campo ('rules', 'is_enabled') é obrigatório"}), 400
 
     values.append(flag_name)  # Adiciona o 'flag_name' para a cláusula WHERE
 
-    query = f"UPDATE targeting_rules SET {', '.join(fields)} WHERE flag_name = %s RETURNING *"
+    query = f"UPDATE targeting_rules SET {
+        ', '.join(fields)} WHERE flag_name = %s RETURNING *"
 
     conn = None
     cur = None
@@ -188,7 +196,8 @@ def update_rule(flag_name):
         if conn:
             conn.rollback()
         log.error(f"Erro ao atualizar regra '{flag_name}': {e}")
-        return jsonify({"error": "Erro interno do servidor", "details": str(e)}), 500
+        return jsonify(
+            {"error": "Erro interno do servidor", "details": str(e)}), 500
     finally:
         if cur:
             cur.close()
@@ -218,7 +227,8 @@ def delete_rule(flag_name):
         if conn:
             conn.rollback()
         log.error(f"Erro ao deletar regra '{flag_name}': {e}")
-        return jsonify({"error": "Erro interno do servidor", "details": str(e)}), 500
+        return jsonify(
+            {"error": "Erro interno do servidor", "details": str(e)}), 500
     finally:
         if cur:
             cur.close()
