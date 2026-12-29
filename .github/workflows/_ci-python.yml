@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
           cache: pip
           cache-dependency-path: ${{ inputs.service }}/requirements.txt
       - name: Instala dependências
@@ -44,7 +44,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
       - run: pip install flake8
       - name: flake8
         working-directory: ${{ inputs.service }}
@@ -70,7 +70,7 @@ jobs:
       # SAST: bandit. -lll = só severidade HIGH (o maior nível do bandit) bloqueia.
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
       - name: SAST - bandit
         run: |
           pip install bandit

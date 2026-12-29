@@ -174,8 +174,7 @@ def update_rule(flag_name):
 
     values.append(flag_name)  # Adiciona o 'flag_name' para a cláusula WHERE
 
-    query = f"UPDATE targeting_rules SET {
-        ', '.join(fields)} WHERE flag_name = %s RETURNING *"
+    query = f"UPDATE targeting_rules SET { ', '.join(fields)} WHERE flag_name = %s RETURNING *"
 
     conn = None
     cur = None
