@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # --- Build stage ---
-FROM golang:1.21-alpine AS builder
+FROM golang:1.26-alpine AS builder
 
 WORKDIR /app
 
@@ -24,7 +24,7 @@ RUN go mod tidy
 RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /app/auth-service .
 
 # --- Runtime stage ---
-FROM alpine:3.19 AS runtime
+FROM alpine:3.23 AS runtime
 
 # Instala certificados, cliente Postgres e wget para o HEALTHCHECK
 # Cria grupo e usuário não-root por segurança
