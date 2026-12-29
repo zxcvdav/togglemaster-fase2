@@ -3,3 +3,5 @@
 *.tfstate.*
 backend.hcl
 crash.log
+
+tfplan
