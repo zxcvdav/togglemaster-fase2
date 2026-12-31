@@ -29,4 +29,4 @@ EXPOSE 8005
 HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=5 \
     CMD curl -fsS http://127.0.0.1:8005/health || exit 1
 
-CMD ["gunicorn", "--bind", "0.0.0.0:8005", "--workers", "1", "--timeout", "60", "app:app"]
+CMD ["gunicorn", "--bind", "0.0.0.0:8005", "--workers", "1", "--timeout", "60", "app:app"]# versao 2 - demo GitOps
